@@ -34,31 +34,95 @@ role = st.sidebar.selectbox("Choose dashboard", ["Home", "Business / Contractor"
 st.sidebar.divider()
 st.sidebar.info("Prototype only. Sample tender records and simulated AI outputs are clearly identified.")
 
-st.markdown("# 🏛️ TENDER BLOOM")
-st.markdown("**Discover opportunities. Simplify procurement. Build with confidence.**")
-st.caption("An AI-assisted government tender discovery and procurement management platform.")
-st.divider()
+if role != "Home":
+    st.markdown("# 🏛️ TENDER BLOOM")
+    st.markdown("**Discover opportunities. Simplify procurement. Build with confidence.**")
+    st.caption("An AI-assisted government tender discovery and procurement management platform.")
+    st.divider()
 
 if role == "Home":
-    st.title("Welcome to TENDER BLOOM")
-    st.write("A single platform designed to make government tender discovery, bid preparation and procurement management easier for businesses and public departments.")
-    left, right = st.columns(2)
-    with left:
-        st.subheader("🏢 For Businesses & Contractors")
-        st.write("Find relevant tenders, review eligibility requirements, organise documents and prepare stronger bids.")
-        st.info("Select Business / Contractor in the sidebar to explore this dashboard.")
-    with right:
-        st.subheader("🏛️ For Government Officials")
-        st.write("Create tender notices, review submissions, compare bids and monitor procurement activities.")
-        st.info("Select Government Official in the sidebar to explore this dashboard.")
-    st.divider()
-    st.subheader("Platform highlights")
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Sample Tenders", len(st.session_state.tenders))
-    c2.metric("User Dashboards", "2")
-    c3.metric("Tender Search", "Available")
-    c4.metric("AI Assistance", "Demo")
-    st.caption("All records shown in this prototype are illustrative sample data, not live government tender listings.")
+    st.markdown("""
+    <style>
+    .block-container {padding-top: 1.6rem; max-width: 1180px;}
+    .tb-brand {font-size: 25px; font-weight: 800; color: #17384A; letter-spacing: .4px;}
+    .tb-tag {font-size: 11px; letter-spacing: 2px; color: #287A61; font-weight: 700; text-align: right; padding-top: 10px;}
+    .tb-hero {
+        background: linear-gradient(120deg, #142F43 0%, #17614F 100%);
+        padding: 58px 48px; border-radius: 20px; color: white;
+        margin: 20px 0 24px 0;
+    }
+    .tb-hero h1 {color: white !important; font-size: 43px; line-height: 1.13; margin: 0 0 16px 0;}
+    .tb-hero p {color: #E4EFEB !important; font-size: 17px; line-height: 1.7; max-width: 690px;}
+    .tb-eyebrow {color: #A9E3C9; font-size: 12px; font-weight: 800; letter-spacing: 2px; margin-bottom: 13px;}
+    .tb-section {font-size: 26px; font-weight: 800; color: #17384A; margin: 34px 0 7px 0;}
+    .tb-sub {color: #667784; font-size: 14px; margin-bottom: 18px;}
+    .tb-card {background: white; border: 1px solid #E4EBE8; border-radius: 15px; padding: 23px; min-height: 158px; box-shadow: 0 5px 18px rgba(20,47,67,.04);}
+    .tb-card h3 {color: #17614F !important; font-size: 18px; margin: 7px 0;}
+    .tb-card p {color: #61717D !important; font-size: 14px; line-height: 1.6;}
+    .tb-icon {font-size: 25px;}
+    .tb-footer {text-align:center; color:#75838D; font-size:12px; padding:22px 0 5px 0;}
+    div.stButton > button {min-height: 44px; font-weight: 650;}
+    </style>
+    """, unsafe_allow_html=True)
+
+    nav_left, nav_right = st.columns([2, 1])
+    with nav_left:
+        st.markdown('<div class="tb-brand">🏛️ TENDER BLOOM</div>', unsafe_allow_html=True)
+    with nav_right:
+        st.markdown('<div class="tb-tag">SMART TENDER MANAGEMENT</div>', unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="tb-hero">
+        <div class="tb-eyebrow">AI-ASSISTED PROCUREMENT PLATFORM</div>
+        <h1>Find. Analyse. Win<br>Government Tenders.</h1>
+        <p>Discover government opportunities, understand tender requirements
+        and organise your bid preparation in one simple platform.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    action1, action2, spacer = st.columns([1, 1, 3])
+    with action1:
+        if st.button("Explore Tenders", use_container_width=True):
+            st.session_state["home_navigation"] = "Business / Contractor"
+            st.rerun()
+    with action2:
+        if st.button("Government Portal", use_container_width=True):
+            st.session_state["home_navigation"] = "Government Official"
+            st.rerun()
+
+    st.markdown('<div class="tb-section">Everything you need to manage tenders</div>', unsafe_allow_html=True)
+    st.markdown('<div class="tb-sub">Simple tools to support tender discovery, review and procurement.</div>', unsafe_allow_html=True)
+
+    features = [
+        ("🔎", "Tender Discovery", "Search and filter tender opportunities by keyword, department and location."),
+        ("🤖", "AI Tender Analysis", "Get help understanding important details and requirements in tender documents."),
+        ("✓", "Eligibility Checker", "Review common eligibility requirements before preparing your bid."),
+        ("📁", "Bid Management", "Keep your tender shortlist and bid preparation activities organised.")
+    ]
+    feature_cols = st.columns(4)
+    for col, (icon, title, description) in zip(feature_cols, features):
+        with col:
+            st.markdown(f'<div class="tb-card"><div class="tb-icon">{icon}</div><h3>{title}</h3><p>{description}</p></div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="tb-section">Choose your workspace</div>', unsafe_allow_html=True)
+    st.markdown('<div class="tb-sub">Continue to the dashboard that matches your role.</div>', unsafe_allow_html=True)
+    role_a, role_b = st.columns(2)
+    with role_a:
+        st.markdown('<div class="tb-card"><div class="tb-icon">🏢</div><h3>Business / Contractor</h3><p>Discover tenders, review eligibility, save opportunities and prepare your bids.</p></div>', unsafe_allow_html=True)
+        if st.button("Open Business Dashboard", key="home_business", use_container_width=True):
+            st.session_state["home_navigation"] = "Business / Contractor"
+            st.rerun()
+    with role_b:
+        st.markdown('<div class="tb-card"><div class="tb-icon">🏛️</div><h3>Government Official</h3><p>Create tender notices, review submissions, compare bids and monitor procurement.</p></div>', unsafe_allow_html=True)
+        if st.button("Open Government Dashboard", key="home_government", use_container_width=True):
+            st.session_state["home_navigation"] = "Government Official"
+            st.rerun()
+
+    st.caption("Demonstration prototype: tender records and bid examples are sample data, not live government listings.")
+    st.markdown('<div class="tb-footer">TENDER BLOOM · Smart Tender Discovery & Management</div>', unsafe_allow_html=True)
+
+    if "home_navigation" in st.session_state:
+        st.info("Use the “Choose dashboard” selector in the sidebar to open your selected workspace: " + st.session_state["home_navigation"])
 
 elif role == "Business / Contractor":
     st.title("🏢 Business / Contractor Dashboard")
